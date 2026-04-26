@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un reto para ti 💘</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    text-align: center;
+    color: white;
+}
+h1 { margin-top: 20px; }
+
+#puzzle {
+    width: 300px;
+    height: 300px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.tile {
+    background: white;
+    color: #ff4d6d;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.empty {
+    background: transparent;
+    cursor: default;
+}
+
+#final {
+    display: none;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Eileen 💘</h1>
+<p>Amor de mi vida… arma el rompecabezas 😏</p>
+
+<div id="puzzle"></div>
+
+<div id="final">
+    <h2>❤️ TE AMO ❤️</h2>
+    <p>No era solo un juego… eras tú todo este tiempo 💘</p>
+</div>
+
+<script>
+let tiles = [1,2,3,4,5,6,7,8,""];
+let puzzle = document.getElementById("puzzle");
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+function draw() {
+    puzzle.innerHTML = "";
+    tiles.forEach((tile, i) => {
+        let div = document.createElement("div");
+        div.className = "tile";
+        if (tile === "") {
+            div.classList.add("empty");
+        } else {
+            div.textContent = tile;
+            div.onclick = () => move(i);
+        }
+        puzzle.appendChild(div);
+    });
+}
+
+function move(i) {
+    let emptyIndex = tiles.indexOf("");
+    let validMoves = [i-1, i+1, i-3, i+3];
+
+    if (validMoves.includes(emptyIndex)) {
+        [tiles[i], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[i]];
+        draw();
+        checkWin();
+    }
+}
+
+function checkWin() {
+    let win = [1,2,3,4,5,6,7,8,""];
+    if (tiles.toString() === win.toString()) {
+        document.getElementById("final").style.display = "block";
+    }
+}
+
+shuffle(tiles);
+draw();
+</script>
+
+</body>
+</html>
